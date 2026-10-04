@@ -7,7 +7,7 @@ Sitio público de ValleyTech: planes, prueba gratis con tarjeta (Wompi), pago in
 - Configuración por variables de entorno (Railway → Variables):
   - `CRM_URL` — URL pública del CRM (API y login). Obligatoria.
   - `WHATSAPP` — número de contacto, p. ej. `573225435157`.
-  - `META_BADGE` — `tech_provider` (por defecto) o `business_partner`.
+  - `META_BADGE` — `tech_provider` (por defecto), `member` (miembro de Meta Business Partners) o `business_partner` (solo cuando Partner Center muestre "Con insignia").
 - Páginas: `/` (inicio, planes, checkout), `/registro` (tras el pago), `/terminos`, `/privacidad`.
 - Enlaces directos: `/?plan=growth&mode=trial` abre el checkout de ese plan.
 

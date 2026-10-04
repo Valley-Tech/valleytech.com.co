@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
  *    dónde está el CRM sin recompilar nada:
  *      CRM_URL        https://crm-xxxx.up.railway.app  (obligatoria)
  *      WHATSAPP       573225435157
- *      META_BADGE     tech_provider | business_partner
+ *      META_BADGE     tech_provider | member | business_partner (este último solo con la insignia oficial de Meta)
  *      PORT           lo pone Railway
  */
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
