@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crea tu usuario · ValleyTech</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <script src="/config.js"></script>
+</head>
+<body>
+  <header class="nav"><div class="wrap"><a class="brand" href="/"><img src="/assets/img/mark.png" alt="" />Valley<b>Tech</b></a><div class="nav-cta"><a class="btn ghost" data-crm-login href="#">Ya tengo cuenta</a></div></div></header>
+
+  <main class="auth">
+    <div class="box">
+      <div class="progress"><span class="on"></span><span class="on" id="p2"></span><span id="p3"></span></div>
+
+      <!-- Estado: verificando el pago -->
+      <section id="st-wait">
+        <div class="pulse"></div>
+        <h2 class="center">Confirmando tu pago…</h2>
+        <p class="center" id="wait-text">Estamos verificando con Wompi. Suele tardar unos segundos; no cierres esta página.</p>
+      </section>
+
+      <!-- Estado: pago rechazado / pendiente -->
+      <section id="st-fail" hidden>
+        <h2>El pago no se completó</h2>
+        <div class="alert err" id="fail-text"></div>
+        <p>Puedes intentarlo de nuevo con otro medio de pago. Tu registro queda guardado 48 horas.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" id="retry" href="#">Intentar de nuevo</a><a class="btn" data-wa="Hola ValleyTech, tuve un problema con el pago de mi suscripción" href="#">Pedir ayuda</a></div>
+      </section>
+
+      <!-- Estado: crear usuario -->
+      <section id="st-form" hidden>
+        <div class="okmark">✓</div>
+        <h2 class="center">¡Pago confirmado!</h2>
+        <p class="center" id="form-sub">Crea tu usuario para entrar al CRM de ValleyTech.</p>
+        <form id="reg-form" novalidate>
+          <div class="field"><label>Tu nombre</label><input class="input" name="name" required minlength="2" /></div>
+          <div class="field"><label>Correo (será tu usuario)</label><input class="input" name="email" type="email" required /></div>
+          <div class="row2">
+            <div class="field"><label>Contraseña</label><input class="input" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres" /></div>
+            <div class="field"><label>Repite la contraseña</label><input class="input" name="password2" type="password" required minlength="8" autocomplete="new-password" /></div>
+          </div>
+          <div class="alert err" id="reg-error" hidden></div>
+          <button class="btn primary lg" id="reg-submit" type="submit" style="width:100%">Crear mi usuario y entrar</button>
+          <p class="tiny faint center" style="margin-top:12px">Al entrar, lo primero será conectar tu cuenta de Meta (Facebook) para activar tu WhatsApp.</p>
+        </form>
+      </section>
+
+      <!-- Estado: ya registrado / expirado -->
+      <section id="st-info" hidden>
+        <h2 id="info-title"></h2>
+        <p id="info-text"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" data-crm-login href="#">Entrar al CRM</a><a class="btn" href="/#planes">Ver planes</a></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/assets/js/registro.js"></script>
+</body>
+</html>
