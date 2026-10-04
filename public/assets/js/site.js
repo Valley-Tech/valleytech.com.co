@@ -9,7 +9,9 @@
   /* ---------- enlaces dinámicos ---------- */
   $$('[data-crm-login]').forEach((a) => { a.href = `${CFG.crmUrl}/login`; });
   $$('[data-wa]').forEach((a) => { a.href = `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(a.dataset.wa || 'Hola ValleyTech')}`; a.target = '_blank'; a.rel = 'noreferrer'; });
-  $$('[data-meta-badge-text]').forEach((el) => { el.textContent = CFG.metaBadge === 'business_partner' ? 'Meta Business Partner' : 'Meta Tech Provider'; });
+  // META_BADGE: tech_provider | member (miembro de Meta Business Partners) | business_partner (solo con la insignia oficial)
+  const BADGE = { tech_provider: 'Meta Tech Provider', member: 'Miembro de Meta Business Partners', business_partner: 'Meta Business Partner' };
+  $$('[data-meta-badge-text]').forEach((el) => { el.textContent = BADGE[CFG.metaBadge] || BADGE.tech_provider; });
   const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
   const burger = $('#burger'); if (burger) burger.addEventListener('click', () => $('#nav-links').classList.toggle('open'));
   $$('#nav-links a').forEach((a) => a.addEventListener('click', () => $('#nav-links').classList.remove('open')));
@@ -21,7 +23,8 @@
   } else { $$('.reveal').forEach((el) => el.classList.add('in')); }
 
   /* ---------- API ---------- */
-  async function api(path, { method = 'GET', body } = {}) {
+  async function api(path, { method, body } = {}) {
+    method = method || (body ? 'POST' : 'GET'); // con datos siempre POST: el navegador no permite GET con cuerpo
     const res = await fetch(`${API}${path}`, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
     let data = null;
     try { data = await res.json(); } catch { /* sin cuerpo */ }

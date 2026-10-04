@@ -16,7 +16,8 @@
     try { const saved = JSON.parse(localStorage.getItem('vt_checkout') || 'null'); if (saved) { id = id || saved.id; t = t || saved.t; } } catch { /* nada */ }
   }
 
-  async function api(path, { method = 'GET', body } = {}) {
+  async function api(path, { method, body } = {}) {
+    method = method || (body ? 'POST' : 'GET'); // con datos siempre POST: el navegador no permite GET con cuerpo
     const res = await fetch(`${API}${path}`, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
     let data = null; try { data = await res.json(); } catch { /* sin cuerpo */ }
     if (!res.ok) { const e = new Error(data?.error?.message || data?.message || `Error ${res.status}`); e.code = data?.error?.code; throw e; }
