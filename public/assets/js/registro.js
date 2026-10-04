@@ -1,5 +1,6 @@
 /* ValleyTech · registro tras el pago: verifica con el CRM/Wompi y crea el usuario Dueño. */
 (function () {
+  console.info('[valleytech-site] registro v1.0.3');
   const CFG = window.VT_CONFIG || { crmUrl: '', apiBase: '', whatsapp: '573225435157' };
   const API = (CFG.apiBase || '').replace(/\/$/, '');
   const $ = (s) => document.querySelector(s);
@@ -53,7 +54,7 @@
 
       // Pendiente: si Wompi nos devolvió el id de la transacción, se verifica directo.
       if (txnId) {
-        const r = await api(`/api/public/checkouts/${id}/verify`, { body: { token: t, transactionId: txnId } });
+        const r = await api(`/api/public/checkouts/${id}/verify`, { method: 'POST', body: { token: t, transactionId: txnId } });
         if (r.status === 'paid') return ready(r);
         if (['DECLINED', 'ERROR', 'VOIDED'].includes(r.transactionStatus)) return fail(`Wompi informó: ${r.transactionMessage || r.transactionStatus}.`, r);
       }
@@ -81,7 +82,7 @@
     if (f.password.value !== f.password2.value) { err.textContent = 'Las contraseñas no coinciden.'; err.hidden = false; return; }
     const btn = $('#reg-submit'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Creando tu cuenta…';
     try {
-      const r = await api(`/api/public/checkouts/${id}/register`, { body: { token: t, name: f.name.value.trim(), email: f.email.value.trim(), password: f.password.value } });
+      const r = await api(`/api/public/checkouts/${id}/register`, { method: 'POST', body: { token: t, name: f.name.value.trim(), email: f.email.value.trim(), password: f.password.value } });
       try { localStorage.removeItem('vt_checkout'); } catch { /* nada */ }
       window.location.href = `${(r.crmUrl || CFG.crmUrl).replace(/\/$/, '')}/bienvenida?token=${encodeURIComponent(r.token)}`;
     } catch (ex) {

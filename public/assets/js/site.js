@@ -1,5 +1,7 @@
 /* ValleyTech · sitio público: planes dinámicos, checkout con Wompi y utilidades. */
 (function () {
+  const SITE_VERSION = '1.0.3';
+  console.info(`[valleytech-site] v${SITE_VERSION}`);
   const CFG = window.VT_CONFIG || { crmUrl: '', apiBase: '', whatsapp: '573225435157', metaBadge: 'tech_provider' };
   const API = (CFG.apiBase || '').replace(/\/$/, '');
   const $ = (s, r = document) => r.querySelector(s);
@@ -13,6 +15,7 @@
   const BADGE = { tech_provider: 'Meta Tech Provider', member: 'Miembro de Meta Business Partners', business_partner: 'Meta Business Partner' };
   $$('[data-meta-badge-text]').forEach((el) => { el.textContent = BADGE[CFG.metaBadge] || BADGE.tech_provider; });
   const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
+  const ver = $('#site-version'); if (ver) ver.textContent = `v${SITE_VERSION}`;
   const burger = $('#burger'); if (burger) burger.addEventListener('click', () => $('#nav-links').classList.toggle('open'));
   $$('#nav-links a').forEach((a) => a.addEventListener('click', () => $('#nav-links').classList.remove('open')));
 
@@ -119,7 +122,7 @@
     const body = { planCode: state.plan.code, mode: state.mode, businessName: fd.get('businessName').trim(), contactName: fd.get('contactName').trim(), email: fd.get('email').trim(), phone: fd.get('phone').trim(), city: (fd.get('city') || '').trim() || undefined, acceptTerms: true };
     busy(els.submit, true, state.mode === 'pay' ? 'Creando tu pago…' : 'Creando tu registro…');
     try {
-      state.checkout = await api('/api/public/checkouts', { body });
+      state.checkout = await api('/api/public/checkouts', { method: 'POST', body });
       try { localStorage.setItem('vt_checkout', JSON.stringify({ id: state.checkout.id, t: state.checkout.token })); } catch { /* sin storage */ }
       if (state.mode === 'pay') {
         if (!state.checkout.paymentUrl) throw new Error('No se pudo generar el enlace de pago.');
@@ -161,7 +164,7 @@
         throw new Error(m);
       }
       busy(els.cardSubmit, true, 'Guardando tarjeta…');
-      const updated = await api(`/api/public/checkouts/${state.checkout.id}/card`, { body: { token: state.checkout.token, cardToken: data.data.id, acceptanceToken: state.wompi.acceptanceToken, personalAuthToken: state.wompi.personalAuthToken } });
+      const updated = await api(`/api/public/checkouts/${state.checkout.id}/card`, { method: 'POST', body: { token: state.checkout.token, cardToken: data.data.id, acceptanceToken: state.wompi.acceptanceToken, personalAuthToken: state.wompi.personalAuthToken } });
       window.location.href = `/registro?checkout=${updated.id}&t=${updated.token}`;
     } catch (err) {
       showErr(els.cardError, err.message);

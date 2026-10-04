@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 /**
@@ -20,6 +21,9 @@ const PORT = Number(process.env.PORT || 8080);
 const CRM_URL = (process.env.CRM_URL || 'http://localhost:3000').replace(/\/$/, '');
 const WHATSAPP = (process.env.WHATSAPP || '573225435157').replace(/\D/g, '');
 const META_BADGE = process.env.META_BADGE || 'tech_provider';
+// Sello de versión: cambia en cada arranque (cada deploy) y se añade a /assets/*.css|js en el HTML,
+// así ningún navegador se queda con un script viejo en caché.
+const BUILD = Date.now().toString(36);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -27,10 +31,11 @@ const TYPES = {
   '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.woff2': 'font/woff2',
 };
 
-function send(req, res, status, body, type, { cache = 'no-cache' } = {}) {
+function send(req, res, status, body, type, { cache = 'no-cache', etag } = {}) {
   const headers = {
     'Content-Type': type,
     'Cache-Control': cache,
+    ...(etag ? { ETag: etag } : {}),
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'SAMEORIGIN',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -69,8 +74,14 @@ const server = http.createServer((req, res) => {
     }
     const ext = path.extname(file).toLowerCase();
     const type = TYPES[ext] ?? 'application/octet-stream';
-    const cache = ext === '.html' ? 'no-cache' : 'public, max-age=86400, stale-while-revalidate=604800';
-    send(req, res, 200, data, type, { cache });
+    if (ext === '.html') {
+      data = Buffer.from(data.toString('utf8').replace(/(\/assets\/[^"'?]+\.(?:css|js))(["'])/g, `$1?v=${BUILD}$2`));
+    }
+    // HTML, JS y CSS: el navegador siempre revalida (ETag → 304 si no cambió). Imágenes: caché larga.
+    const revalidate = ['.html', '.js', '.css', '.json'].includes(ext);
+    const etag = `"${crypto.createHash('sha1').update(data).digest('hex').slice(0, 16)}"`;
+    if (revalidate && req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag, 'Cache-Control': 'no-cache' }); return res.end(); }
+    send(req, res, 200, data, type, { cache: revalidate ? 'no-cache' : 'public, max-age=604800', etag });
   });
 });
 
