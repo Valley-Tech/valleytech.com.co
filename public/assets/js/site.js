@@ -1,6 +1,6 @@
 /* ValleyTech · sitio público: planes dinámicos, checkout con Wompi y utilidades. */
 (function () {
-  const SITE_VERSION = '1.0.4';
+  const SITE_VERSION = '1.0.5';
   console.info(`[valleytech-site] v${SITE_VERSION}`);
   const CFG = window.VT_CONFIG || { crmUrl: '', apiBase: '', whatsapp: '573225435157', metaBadge: 'tech_provider' };
   const API = (CFG.apiBase || '').replace(/\/$/, '');
@@ -11,6 +11,8 @@
   /* ---------- enlaces dinámicos ---------- */
   $$('[data-crm-login]').forEach((a) => { a.href = `${CFG.crmUrl}/login`; });
   $$('[data-wa]').forEach((a) => { a.href = `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(a.dataset.wa || 'Hola ValleyTech')}`; a.target = '_blank'; a.rel = 'noreferrer'; });
+  // Casos: botón de WhatsApp directo al chatbot de cada cliente (número en data-wa-to).
+  $$('[data-wa-to]').forEach((a) => { a.href = `https://wa.me/${a.dataset.waTo}?text=${encodeURIComponent(a.dataset.waText || 'Hola')}`; a.target = '_blank'; a.rel = 'noopener'; });
   // META_BADGE: tech_provider | member (miembro de Meta Business Partners) | business_partner (solo con la insignia oficial)
   const BADGE = { tech_provider: 'Meta Tech Provider', member: 'Miembro de Meta Business Partners', business_partner: 'Meta Business Partner' };
   $$('[data-meta-badge-text]').forEach((el) => { el.textContent = BADGE[CFG.metaBadge] || BADGE.tech_provider; });

@@ -185,10 +185,33 @@ section.tight { padding: 56px 0; }
 .plan-note { text-align: center; color: var(--ink-faint); font-size: .85rem; margin-top: 18px; }
 
 /* ---- casos ---- */
-.case { display: grid; grid-template-columns: 56px 1fr; gap: 14px; }
-.case .logo { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; color: #fff; }
-.case .logo.s { background: linear-gradient(135deg, #b45309, #f59e0b); } .case .logo.m { background: linear-gradient(135deg, #be185d, #f472b6); } .case .logo.k { background: linear-gradient(135deg, #1d4ed8, #60a5fa); }
-.case h3 { margin-bottom: 4px; } .case .k { font-size: .78rem; color: var(--ink-faint); margin-bottom: 8px; }
+/* ---------- Casos (clientes reales con su chatbot) ---------- */
+.card.case { padding: 0; display: flex; flex-direction: column; }
+.case-brand { position: relative; height: 172px; padding-top: 26px; display: grid; place-items: center; border-bottom: 1px solid var(--line); overflow: hidden; }
+.case-brand img { display: block; max-width: 100%; height: auto; transition: transform .35s ease; }
+.card.case:hover .case-brand img { transform: scale(1.04); }
+.case-brand.samuelito { background: radial-gradient(120% 120% at 50% 40%, #3a2a18 0%, #1a130b 55%, #0d0906 100%); }
+.case-brand.samuelito img { width: 122px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+.case-brand.mishabella { background: #f5e9f7; }
+.case-brand.mishabella img { width: min(88%, 300px); }
+.case-brand.merkcentro { background: radial-gradient(90% 110% at 50% 50%, #fff4cf 0%, #ffd25a 55%, #ffc83f 100%); }
+.case-brand.merkcentro img { width: 124px; border-radius: 22px; box-shadow: 0 10px 30px rgba(120, 80, 0, .25); }
+.case-brand .live { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .7rem; font-weight: 600; letter-spacing: .02em; color: #eafff1; background: rgba(4, 17, 10, .72); border: 1px solid rgba(74, 222, 128, .35); backdrop-filter: blur(6px); }
+.case-brand .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green-2); box-shadow: 0 0 0 0 rgba(74,222,128,.7); animation: livePulse 2s infinite; }
+@keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.6); } 70% { box-shadow: 0 0 0 8px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
+.case-body { padding: 22px 24px 8px; flex: 1; }
+.case h3 { margin: 0 0 4px; } .case .k { font-size: .78rem; color: var(--ink-faint); margin-bottom: 10px; }
+.case-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; }
+.case-tags li { font-size: .72rem; font-weight: 600; color: var(--ink-soft); padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+.case-cta { padding: 14px 24px 22px; display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.case-cta .num { text-align: center; font-size: .78rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.btn.wa { background: #25d366; border-color: transparent; color: #04210f; box-shadow: 0 10px 28px rgba(37, 211, 102, .25); }
+.btn.wa:hover { background: #2ee374; box-shadow: 0 14px 34px rgba(37, 211, 102, .38); }
+.btn.wa:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.wa-ico { width: 20px; height: 20px; flex: none; }
+.case-note { margin: 22px 0 0; font-size: .86rem; color: var(--ink-faint); text-align: center; }
+.case-note a { color: var(--green-2); }
+@media (prefers-reduced-motion: reduce) { .case-brand .live i { animation: none; } .card.case:hover .case-brand img { transform: none; } }
 
 /* ---- faq ---- */
 details { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0 18px; background: var(--panel); margin-bottom: 10px; }
