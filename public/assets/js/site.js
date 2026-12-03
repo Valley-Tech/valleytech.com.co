@@ -1,6 +1,6 @@
 /* ValleyTech · sitio público: planes dinámicos, checkout con Wompi y utilidades. */
 (function () {
-  const SITE_VERSION = '1.0.5';
+  const SITE_VERSION = '1.0.6';
   console.info(`[valleytech-site] v${SITE_VERSION}`);
   const CFG = window.VT_CONFIG || { crmUrl: '', apiBase: '', whatsapp: '573225435157', metaBadge: 'tech_provider' };
   const API = (CFG.apiBase || '').replace(/\/$/, '');
